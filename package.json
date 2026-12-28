@@ -1,0 +1,84 @@
+{
+  "name": "meetingai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MeetingAI desktop meeting assistant",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist:win": "electron-vite build && electron-builder --win nsis --x64 --publish never",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:streaming-asr": "node scripts/test-streaming-asr.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sherpa-onnx-node": "^2.0.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^3.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^6.0.5",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "com.meetingai.desktop",
+    "productName": "MeetingAI",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "models/sherpa-onnx-streaming-zipformer-en-2023-06-26",
+        "to": "models/sherpa-onnx-streaming-zipformer-en-2023-06-26"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "include": "build/installer.nsh",
+      "allowToChangeInstallationDirectory": true,
+      "selectPerMachineByDefault": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "uninstallDisplayName": "MeetingAI",
+      "deleteAppDataOnUninstall": false
+    },
+    "artifactName": "MeetingAI-Setup-${version}.${ext}"
+  }
+}
